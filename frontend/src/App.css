@@ -1,0 +1,417 @@
+/* SmartCargo 전역 스타일
+   레이아웃: 좌측 패널(350px) + 중앙 3D 뷰어 + 하단 통계바 */
+
+/* ─── 전체 레이아웃 ─────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0d0d1a;
+  color: #e0e0f0;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  height: 48px;
+  background: #12122a;
+  border-bottom: 1px solid #2a2a4a;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #7c6af7;
+  letter-spacing: 1px;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ─── 좌측 패널 ─────────────────────────────────── */
+.left-panel {
+  width: 350px;
+  min-width: 320px;
+  max-width: 350px;
+  background: #12122a;
+  border-right: 1px solid #2a2a4a;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.left-panel::-webkit-scrollbar { width: 6px; }
+.left-panel::-webkit-scrollbar-track { background: #12122a; }
+.left-panel::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 3px; }
+
+/* ─── 중앙 뷰어 ─────────────────────────────────── */
+.center-panel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── 패널 섹션 공통 ─────────────────────────────── */
+.panel-section {
+  border-bottom: 1px solid #2a2a4a;
+  padding: 12px 14px;
+}
+
+.panel-section h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7c6af7;
+  margin-bottom: 10px;
+}
+
+/* ─── 폼 요소 공통 ───────────────────────────────── */
+input[type="text"],
+input[type="number"],
+input[type="color"],
+select {
+  width: 100%;
+  background: #1c1c3a;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  color: #e0e0f0;
+  padding: 7px 10px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus { border-color: #7c6af7; }
+
+input[type="color"] {
+  padding: 2px 4px;
+  height: 34px;
+  cursor: pointer;
+}
+
+/* ─── 버튼 공통 ─────────────────────────────────── */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #7c6af7;
+  color: #fff;
+  padding: 8px 16px;
+}
+.btn-primary:hover { background: #6b58e8; }
+
+.btn-secondary {
+  background: #2a2a4a;
+  color: #e0e0f0;
+  padding: 6px 12px;
+}
+.btn-secondary:hover { background: #3a3a5a; }
+
+.btn-danger {
+  background: transparent;
+  color: #e24a4a;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.btn-danger:hover { background: rgba(226, 74, 74, 0.1); }
+
+.btn-icon {
+  background: transparent;
+  color: #e0e0f0;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+.btn-icon:hover { background: #2a2a4a; }
+
+/* ─── 폼 그리드 ─────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 11px;
+  color: #9090b0;
+}
+
+.form-full { grid-column: span 2; }
+
+/* ─── 화물 목록 아이템 ───────────────────────────── */
+.cargo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #1c1c3a;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border: 1px solid #2a2a4a;
+}
+
+.cargo-item:hover { border-color: #4a4a7a; }
+
+.cargo-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cargo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cargo-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cargo-meta {
+  font-size: 11px;
+  color: #9090b0;
+}
+
+.cargo-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* ─── 하단 통계바 ───────────────────────────────── */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 52px;
+  background: #12122a;
+  border-top: 1px solid #2a2a4a;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #9090b0;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.stat-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #7c6af7;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 30px;
+  background: #2a2a4a;
+}
+
+/* ─── 프로젝트 목록 ─────────────────────────────── */
+.project-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 4px;
+}
+
+.project-item:hover { background: #1c1c3a; }
+.project-item.active { background: #2a2a4a; border-left: 3px solid #7c6af7; }
+
+.project-item-name {
+  flex: 1;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── 컨테이너 선택 ─────────────────────────────── */
+.container-card {
+  padding: 8px 10px;
+  background: #1c1c3a;
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 6px;
+}
+
+.container-card:hover { border-color: #4a4a7a; }
+.container-card.selected { border-color: #7c6af7; background: #22224a; }
+
+.container-card-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.container-card-meta {
+  font-size: 11px;
+  color: #9090b0;
+  margin-top: 2px;
+}
+
+/* ─── 계산 버튼 ─────────────────────────────────── */
+.calculate-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #7c6af7, #5048e5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+}
+
+.calculate-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.calculate-btn:active { transform: translateY(0); }
+.calculate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ─── 알림/상태 ─────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.badge-success { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+.badge-warning { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+.badge-error   { background: rgba(226, 74, 74, 0.2);  color: #e24a4a; }
+
+/* ─── 업로드 드롭존 ─────────────────────────────── */
+.dropzone {
+  border: 2px dashed #3a3a5a;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #9090b0;
+  font-size: 13px;
+}
+
+.dropzone:hover, .dropzone.dragging {
+  border-color: #7c6af7;
+  color: #e0e0f0;
+  background: rgba(124, 106, 247, 0.05);
+}
+
+/* ─── 컨테이너 선택 버튼 ────────────────────────── */
+.container-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #1c1c3a;
+  border: 2px solid #2a2a4a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #e0e0f0;
+  text-align: left;
+}
+
+.container-btn:hover {
+  border-color: #4a4a7a;
+  background: #22224a;
+}
+
+.container-btn.active {
+  border-color: #7c6af7;
+  background: #22224a;
+  box-shadow: 0 0 0 1px #7c6af7;
+}
+
+.container-btn-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e0e0f0;
+}
+
+.container-btn.active .container-btn-name {
+  color: #7c6af7;
+}
+
+.container-btn-meta {
+  font-size: 11px;
+  color: #9090b0;
+}
+
+/* ─── 박스 종류 아이템 ───────────────────────────── */
+.box-type-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border: 1px solid #2a2a4a;
+  background: #1c1c3a;
+  transition: border-color 0.15s;
+}
+
+.box-type-item:hover {
+  border-color: #4a4a7a;
+}
+
+/* ─── 박스 추가/수정 인라인 폼 ──────────────────── */
+.box-form {
+  background: #16163a;
+  border: 1px solid #4a4a7a;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+/* ─── 로딩 스피너 ───────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #3a3a5a;
+  border-top-color: #7c6af7;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
