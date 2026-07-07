@@ -5,25 +5,43 @@
 __pycache__/
 *.py[cod]
 *.pyo
+*.so
 
 # Virtual Environment
 .venv/
 venv/
 env/
+ENV/
 
 # Node.js
 node_modules/
+
+# Build
 dist/
 build/
 
-# VS Code
-.vscode/
-
-# JetBrains
-.idea/
-
 # Environment
 .env
+.envrc
+
+# IDE
+.vscode/
+.idea/
 
 # Logs
 *.log
+pip-log.txt
+
+# Test / Cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints
+
+# Packaging
+*.egg-info/
+.eggs/
